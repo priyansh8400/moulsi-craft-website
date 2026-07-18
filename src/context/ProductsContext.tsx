@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, Banner, Constants } from '../types';
+import { read, utils } from 'xlsx';
 
 interface ProductsContextType {
   products: Product[];
@@ -79,10 +80,39 @@ export const ProductsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (localProducts) {
           setProducts(JSON.parse(localProducts));
         } else {
-          const res = await fetch('/data/products.json');
-          const data = await res.json();
-          setProducts(data);
-          localStorage.setItem('moulshi_products_override', JSON.stringify(data));
+          const res = await fetch('/data/products.xlsx');
+          const arrayBuffer = await res.arrayBuffer();
+          const data = new Uint8Array(arrayBuffer);
+          const workbook = read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          const excelRows = utils.sheet_to_json<any>(worksheet);
+
+          const parsedProducts: Product[] = excelRows.map((row: any) => {
+            const name = row['Product Name'] || '';
+            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            return {
+              id: slug || `prod-${Date.now()}`,
+              productName: name,
+              category: row['Category'] || 'Other Products',
+              description: row['Description'] || '',
+              price: Number(row['Price']) || 0,
+              offerPrice: row['Offer Price'] ? Number(row['Offer Price']) : undefined,
+              stock: Number(row['Stock']) || 0,
+              sku: row['SKU'] || '',
+              material: row['Material'] || undefined,
+              colour: row['Colour'] || undefined,
+              size: row['Size'] || undefined,
+              handmade: String(row['Handmade']).toUpperCase() === 'TRUE',
+              customizable: String(row['Customizable']).toUpperCase() === 'TRUE',
+              careInstructions: row['Care Instructions'] || undefined,
+              deliveryTime: row['Delivery Time'] || undefined,
+              imagePath: row['Image Path'] || 'moulsi images/images.jpg'
+            };
+          });
+
+          setProducts(parsedProducts);
+          localStorage.setItem('moulshi_products_override', JSON.stringify(parsedProducts));
         }
 
         // Banners loading
