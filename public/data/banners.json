@@ -1,0 +1,29 @@
+[
+  {
+    "id": "banner-hero-1",
+    "title": "Charming Crochet & Handmade Wonders",
+    "subtitle": "Discover our beautiful collection of lovingly knitted clips, gorgeous lamps, and traditional mirror art designed to add warmth to your life.",
+    "imagePath": "moulsi images/lippan art.jpg",
+    "link": "/shop",
+    "tag": "New Arrivals",
+    "badge": "Handmade with Love"
+  },
+  {
+    "id": "banner-hero-2",
+    "title": "Elegance in Every Detail",
+    "subtitle": "Explore our premium, customized initial keychains, floral hair accessories, and beautiful glowing tulip lamps. Perfect for gifting.",
+    "imagePath": "moulsi images/clip 1.jpg",
+    "link": "/shop?category=Lamps",
+    "tag": "Trending Now",
+    "badge": "100% Customizable"
+  },
+  {
+    "id": "banner-hero-3",
+    "title": "Traditional Indian Lippan Art",
+    "subtitle": "Adorn your walls with dazzling mirror clay panels, handcrafted by local artisans. Elevate your home decor aesthetic.",
+    "imagePath": "moulsi images/keychain.jpg",
+    "link": "/shop?category=Lippan%20Art",
+    "tag": "Earthy Vibe",
+    "badge": "Premium Craftsmanship"
+  }
+]

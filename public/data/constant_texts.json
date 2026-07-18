@@ -1,0 +1,32 @@
+{
+  "brandName": "Moulshi Crafts",
+  "brandSubtitle": "Handcrafted with Love",
+  "studioLocation": "Lucknow, Uttar Pradesh, India",
+  "studioAddress": "Plot 45, Lane 3, Vaishali Nagar, Lucknow, Uttar Pradesh - 226001",
+  "supportEmail": "hello@moulshicrafts.com",
+  "supportPhone": "+91 98765 43210",
+  "whatsappText": "Hi Moulshi Crafts! I have a query about your handmade products.",
+  "instagramLink": "https://instagram.com",
+  "aboutStory": "Born out of a small backyard studio in Lucknow, Moulshi Crafts was founded with a singular purpose: to preserve traditional Indian craft techniques while adapting them into cute, minimal, and modern aesthetics.",
+  "aboutMission": "To design, create, and distribute top-tier handcrafted products that bring instant cheer, replacing plastic home accessories with eco-conscious, yarn-spun alternatives.",
+  "aboutVision": "To build a globally recognized Indian handmade brand that champions local artisan livelihoods and leads the sustainable home decor revolution.",
+  "aboutValues": "Ethical fair trade practices, transparency in material sourcing, zero-waste biodegradable packaging, and absolute premium build quality for long-lasting use.",
+  "handmadeProcess": [
+    {
+      "title": "Design & Concept",
+      "description": "We draw sketches inspired by cozy designs, cute floral textures, and vibrant Indian folk art, choosing pastel colour cards to match modern homes."
+    },
+    {
+      "title": "Ethical Sourcing",
+      "description": "We procure 100% natural organic milk cotton yarns, local terracotta clays, and MDF wood panels directly from native weavers and clay pot makers."
+    },
+    {
+      "title": "Intricate Handcrafting",
+      "description": "Our skilled craftspeople stitch, mould, paint, and assemble every item manually. A single crochet rose bouquet requires up to 6 hours of knitting!"
+    },
+    {
+      "title": "Lovingly Wrapped",
+      "description": "We pack each order in recycled craft paper boxes, tied with rustic jute twine and a personalized handwritten thank-you card."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  /* Brand Pastel & Soft Colors */
+  --color-brand-offwhite: #FCFBF7;
+  --color-brand-cream: #FAF6EE;
+  --color-brand-pink: #FFF0F2;
+  --color-brand-pink-accent: #F9C7CD;
+  --color-brand-pink-dark: #9A4E5A;
+  --color-brand-sage: #E2ECE9;
+  --color-brand-sage-dark: #4A6B5D;
+  --color-brand-brown-dark: #3B2F2F;
+  --color-brand-brown-medium: #5A4E48;
+  --color-brand-brown-light: #8E7C74;
+  --color-brand-charcoal: #2D2522;
+
+  /* Custom Transitions & Shadow definitions */
+  --shadow-soft: 0 4px 20px -2px rgba(90, 78, 72, 0.05), 0 2px 8px -1px rgba(90, 78, 72, 0.03);
+  --shadow-premium: 0 10px 30px -5px rgba(59, 47, 47, 0.08), 0 4px 12px -2px rgba(59, 47, 47, 0.03);
+  --shadow-inner-soft: inset 0 2px 4px 0 rgba(90, 78, 72, 0.04);
+}
+
+/* Custom Base Layer Styling */
+@layer base {
+  body {
+    background-color: var(--color-brand-offwhite);
+    color: var(--color-brand-charcoal);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-brand-brown-dark);
+  }
+}
+
+/* Custom Component Utility Classes */
+@layer utilities {
+  .font-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  
+  .glass-card {
+    background: rgba(252, 251, 247, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(249, 199, 205, 0.3);
+  }
+
+  .cute-border {
+    border-radius: 1.5rem;
+    border: 1.5px dashed var(--color-brand-pink-accent);
+  }
+
+  /* Custom scrollbar for modern browsers */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-brand-offwhite);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brand-pink-accent);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-pink-dark);
+  }
+}
